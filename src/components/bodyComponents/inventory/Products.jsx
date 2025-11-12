@@ -1,9 +1,32 @@
 import { Typography } from "@mui/material";
-import React from "react";
 import Product from "./Product";
 import { DataGrid } from "@mui/x-data-grid";
-import productList from "./productList";
+import React, { useState, useEffect } from "react";
+
 export default function Products() {
+  const [productList, setProductList] = useState([]);
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      try {
+        const response = await fetch("http://localhost:8765/product-service/api/products/fetchAll", {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+          }
+        });
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        setProductList(data);
+      } catch (error) {
+        console.error("Error fetching products:", error);
+      }
+    };
+    fetchProducts();
+  }, []);
+
   const columns = [
     {
       field: "id",
@@ -16,8 +39,6 @@ export default function Products() {
       headerName: "Product",
       width: 400,
       description: "",
-      //same here we have the cell data which i will get the value of the cells in the tables cellData.row.fieldName
-
       renderCell: (cellData) => {
         console.log("the cell data is : ", cellData.row.name);
         return <Product productName={cellData.row.name} />;
