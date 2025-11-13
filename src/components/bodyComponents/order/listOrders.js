@@ -1,11 +1,5 @@
 import productList from "../inventory/productList";
 
-const customer = {
-    firstName: "ADMI",
-    lastName: "ZAKARYAE",
-    position: "Software Engineer",
-    mobile: "+212 6 51 88 61 51",
-  };
 
   const orders = [
     {

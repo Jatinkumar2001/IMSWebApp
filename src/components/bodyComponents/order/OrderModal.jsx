@@ -15,7 +15,7 @@ import {
 import React, { useState } from "react";
 
 export default function OrderModal({ order }) {
-  console.log("the order lists are :\n", order.products[0].product.name);
+  console.log("the order lists are :\n", order.products[0].productDto.name);
   const handleDeleteProductFromOrder = (orderId, productId) => {
     console.log(
       "delete the product : ",
@@ -27,13 +27,13 @@ export default function OrderModal({ order }) {
   const tableRows = order.products.map((orderProduct, index) => {
     return (
       <TableRow key={index}>
-        <TableCell>{orderProduct.product.name}</TableCell>
+        <TableCell>{orderProduct.productDto.name}</TableCell>
         <TableCell>{orderProduct.quantity}</TableCell>
-        <TableCell>{orderProduct.product.stock}</TableCell>
+        <TableCell>{orderProduct.productDto.stock}</TableCell>
         <TableCell>
           <IconButton
             onClick={() =>
-              handleDeleteProductFromOrder(order.id, orderProduct.product.id)
+              handleDeleteProductFromOrder(order.id, orderProduct.productDto.id)
             }
           >
             <DeleteOutline color="error" />
